@@ -4,54 +4,71 @@
 <title>Coach Pribadi</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f5;--c:#fff;--t:#0f1b2d;--m:#5b6779;--a:#2b59ff;--b:#d5dbe5;--ok:#1a9c5b}
-@media(prefers-color-scheme:dark){:root{--bg:#0c1320;--c:#142033;--t:#e9eef7;--m:#93a1b8;--a:#6c8cff;--b:#25344d;--ok:#3ecf8e}}
+:root{--bg:#0a0e14;--c:#131a24;--c2:#1a2330;--t:#eef2f7;--m:#8795a8;--a:#ff5a1f;--b:#263243;--ok:#2fd27f;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--t);padding:0 0 76px}
-main{max-width:640px;margin:auto;padding:16px}
-h1,h2,h3,.big{font-family:'Barlow Condensed','Arial Narrow',sans-serif;margin:0;letter-spacing:.2px}
-h3{font-size:21px}
-.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--t);padding:0 0 84px;-webkit-tap-highlight-color:transparent}
+main{max-width:640px;margin:auto;padding:max(16px,env(safe-area-inset-top)) 14px 16px}
+h1,h2,h3,.big,.num{font-family:'Barlow Condensed','Arial Narrow',sans-serif;margin:0;letter-spacing:.6px;text-transform:uppercase}
+h2{font-size:30px;line-height:1.1;margin:4px 0}
+h3{font-size:20px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px 16px;margin-bottom:12px}
 .card p{margin:6px 0}
-.big{font-size:56px;line-height:1;color:var(--a)}
 small,.m{color:var(--m)}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom,0)}
-nav button{flex:1;border:0;background:none;color:var(--m);padding:13px 2px;font:600 13px system-ui}
+small{font-size:12px;letter-spacing:.6px}
+.big{font-size:72px;line-height:.95;color:var(--a);font-weight:700}
+.big span{font-size:28px;color:var(--t);margin-left:6px}
+.num{font-size:40px;font-weight:700}
+.hero{background:linear-gradient(135deg,#1c2433,var(--c))}
+.today{border-color:var(--a);background:linear-gradient(135deg,rgba(255,90,31,.18),var(--c) 65%)}
+.today h2{color:var(--a)}
+.bar{height:8px;background:var(--b);border-radius:6px;margin:10px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--a);border-radius:6px}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.rings .card{margin:0;text-align:center;padding:12px 4px}
+.rings small{display:block;line-height:1.3;margin-top:4px}
+.step{border-left:4px solid var(--b)}
+.step.done{border-left-color:var(--ok)}
+.step.now{border-left-color:var(--a);background:linear-gradient(135deg,rgba(255,90,31,.12),var(--c) 65%)}
+.tag{background:var(--a);color:#fff;font:700 10px system-ui;letter-spacing:.8px;padding:2px 7px;border-radius:20px;margin-left:8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:rgba(19,26,36,.96);backdrop-filter:blur(10px);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;border:0;background:none;color:var(--m);padding:9px 2px 10px;font:600 11px system-ui;letter-spacing:.4px}
+nav button b{display:block;font-size:19px;margin-bottom:1px}
 nav button.on{color:var(--a);box-shadow:inset 0 3px var(--a)}
-input,select,textarea,button.go{font:inherit;padding:9px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);width:100%}
+input,select,textarea,button.go{font:inherit;padding:11px;border:1px solid var(--b);border-radius:10px;background:var(--c2);color:var(--t);width:100%;min-width:0}
 .row{display:flex;gap:8px;margin:8px 0}
-button.go{background:var(--a);color:#fff;border:0;font-weight:600;cursor:pointer}
-button.sm{width:auto;background:none;border:0;color:var(--m);cursor:pointer}
+button.go{background:var(--a);border:0;font-weight:700;letter-spacing:.3px;cursor:pointer;margin-top:4px}
+button.sm{width:auto;background:none;border:0;color:var(--m);cursor:pointer;padding:6px}
 table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{padding:5px 4px;border-bottom:1px solid var(--b);text-align:left}
-tr.cur{background:color-mix(in srgb,var(--a) 14%,transparent)}
+td,th{padding:6px 4px;border-bottom:1px solid var(--b);text-align:left}
+th{color:var(--m);font-weight:600;font-size:12px}
+tr.cur{background:rgba(255,90,31,.14)}
 .ws{overflow-x:auto}
-input[type=checkbox]{width:auto;accent-color:var(--a)}
+input[type=checkbox]{width:auto;accent-color:var(--a);transform:scale(1.2)}
 </style></head><body>
 <main id="v"></main>
 <nav>
-<button data-t="home" onclick="go('home')">Beranda</button>
-<button data-t="mu" onclick="go('mu')">Muscle Up</button>
-<button data-t="lat" onclick="go('lat')">Latihan</button>
-<button data-t="mar" onclick="go('mar')">Marathon</button>
-<button data-t="cat" onclick="go('cat')">Catat</button>
+<button data-t="home" onclick="go('home')"><b>🏠</b>Beranda</button>
+<button data-t="mu" onclick="go('mu')"><b>💪</b>Muscle Up</button>
+<button data-t="lat" onclick="go('lat')"><b>📋</b>Latihan</button>
+<button data-t="mar" onclick="go('mar')"><b>🏃</b>Marathon</button>
+<button data-t="cat" onclick="go('cat')"><b>✍️</b>Catat</button>
 </nav>
 <script>
 const $=s=>document.querySelector(s),day=864e5;
 let S;try{S=JSON.parse(localStorage.getItem('coach'))}catch(e){}
-S=Object.assign({runs:[],tests:[],logs:[],notes:[],ov:{},coach:null,st:{},race:'2027-06-20'},S||{});
+S=Object.assign({runs:[],tests:[],logs:[],notes:[],ov:{},coach:null,cap:150,st:{},race:'2027-06-20'},S||{});
 const save=()=>{try{localStorage.setItem('coach',JSON.stringify(S))}catch(e){}};
 const START=new Date('2026-12-14T00:00:00');
-if(S.sv!='2026-12-14'){S.ov={};S.sv='2026-12-14'}
+if(S.sv!='v3'){S.ov={};S.sv='v3'}
 let L=[],PK=32;
 function genL(){const n=Math.min(52,Math.max(8,Math.floor((new Date(S.race+'T00:00:00')-START)/(7*day))+1)),B=n-4;
-PK=Math.min(32,Math.round(14+1.5*(B-1)));const a=[];
-for(let i=0;i<B;i++){let v=14+(PK-14)*(B>1?i/(B-1):0);if(i%4==3&&i!=B-1)v*=.75;a.push(Math.round(v))}
+PK=Math.min(30,Math.round(10+1.2*(B-1)));const a=[];
+for(let i=0;i<B;i++){let v=10+(PK-10)*(B>1?i/(B-1):0);if(i%4==3&&i!=B-1)v*=.75;a.push(Math.round(v))}
 const t1=Math.min(20,Math.round(PK*.65));L=a.concat([t1,Math.round(t1*.7),8,42])}
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const wkOf=d=>Math.floor((new Date(d+'T00:00:00')-START)/(7*day));
 const curWk=()=>Math.min(Math.max(Math.floor((Date.now()-START)/(7*day)),0),L.length-1);
-const plan=i=>i==L.length-1?{e:5,t:4,l:42}:{e:Math.max(5,Math.round(L[i]*.4)),t:Math.max(5,Math.round(L[i]*.45)),l:L[i]};
+const plan=i=>i==L.length-1?{e:5,t:4,l:42}:{e:Math.max(4,Math.round(L[i]*.33)),t:Math.max(4,Math.round(L[i]*.36)),l:L[i]};
 const phase=i=>{const n=L.length;return i==n-1?'Minggu lomba':i>=n-4?'Taper':i<Math.round((n-4)*.36)?'Basis':'Bangun marathon'};
 const kmWk=w=>S.runs.filter(r=>wkOf(r.d)==w).reduce((a,r)=>a+r.k,0);
 const hrWk=w=>{const a=S.runs.filter(r=>wkOf(r.d)==w&&r.h);return a.length?Math.round(a.reduce((x,r)=>x+r.h,0)/a.length)+' bpm':'-'};
@@ -66,6 +83,7 @@ const ST=[
 ['Konsisten','3 set x 3 muscle up.','Tambah volume bertahap, lalu variasi seperti muscle up lambat.']];
 const tot=p=>p.e+p.t+p.l;
 const LEG=['Telapak kaki','Lutut','Betis/paha','Pergelangan kaki'],ARM=['Bahu','Siku','Pergelangan tangan'],AREAS=[...LEG,...ARM,'Punggung','Lelah umum','Lainnya'],LV=['Pulih','Ringan','Sedang','Berat'];
+const ring=(f,v,l,t)=>{const c=2*Math.PI*30,o=c*(1-Math.min(1,Math.max(0,f||0)));return `<svg viewBox="0 0 80 80" width="72"><circle cx="40" cy="40" r="30" fill="none" stroke="var(--b)" stroke-width="8"/><circle cx="40" cy="40" r="30" fill="none" stroke="var(--a)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" fill="var(--t)" font-size="17" font-weight="700">${v}</text></svg><small>${l}<br>${t}</small>`};
 function spark(a,f){if(a.length<2)return '<br><small>Belum cukup data.</small>';const mn=Math.min(...a),mx=Math.max(...a),sp=mx-mn||1,p=a.map((v,i)=>`${i/(a.length-1)*270+5},${55-(v-mn)/sp*50}`).join(' ');return `<svg viewBox="0 0 280 60" width="100%"><polyline points="${p}" fill="none" stroke="var(--a)" stroke-width="2"/></svg><small>${f(a[0])} sampai ${f(a[a.length-1])}</small>`}
 function prHtml(){const R=S.runs,T=S.tests,fp=p=>{const x=Math.round(p*60);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')+'/km'};
 const far=R.length?Math.max(...R.map(r=>r.k)):0,r5=R.filter(r=>r.k>=5).map(r=>r.m/r.k),bp=r5.length?Math.min(...r5):0,mu=Math.max(0,...S.logs.filter(l=>/muscle up/i.test(l.n)).map(l=>l.r)),mx=k=>T.length?Math.max(...T.map(t=>t[k]||0)):0,ez=R.filter(r=>!r.t||r.t=='Easy').slice(-12).map(r=>r.m/r.k);
@@ -103,17 +121,18 @@ if(T.length>=3&&t.p<=Math.max(T[T.length-2].p,T[T.length-3].p))a.push('Pull-up s
 const rp=q=>{const x=S.runs.filter(r=>wkOf(r.d)==q&&r.rpe);return x.length?x.reduce((a,r)=>a+r.rpe,0)/x.length:0},ez=S.runs.filter(r=>wkOf(r.d)==w&&r.rpe&&r.t=='Easy');
 if(ez.length&&ez.reduce((x,r)=>x+r.rpe,0)/ez.length>=6)a.push('Easy run terasa berat (RPE 6 ke atas). Pelankan pace sampai bisa ngobrol, RPE idealnya 3-4.');
 if(rp(w)&&rp(w-1)&&rp(w)-rp(w-1)>=1.5)a.push('RPE lari naik dibanding minggu lalu. Tanda kelelahan, pertimbangkan hari lebih ringan.');
+const eh=S.runs.filter(r=>wkOf(r.d)==w&&r.h&&(!r.t||r.t=='Easy'));if(eh.length&&eh.reduce((x,r)=>x+r.h,0)/eh.length>S.cap)a.push('HR rata-rata easy run melewati batas '+S.cap+' bpm. Pelankan pace atau selingi jalan 1 menit supaya basis aerobik terbentuk.');
 const cr=S.logs.filter(l=>wkOf(l.d)==w&&l.rpe);if(cr.length>=3&&cr.reduce((x,l)=>x+l.rpe,0)/cr.length>=9.3)a.push('Calisthenic hampir selalu sampai gagal (RPE 9-10). Sisakan 1-2 rep supaya pulih dan lari tetap berkualitas.');
-const ph=phase(w),fk={'Basis':'bangun kebiasaan dan konsistensi, semua lari di pace easy','Bangun marathon':'naikkan long run bertahap, sebagian besar lari tetap easy','Taper':'kurangi volume, jaga kaki segar, tidur cukup','Minggu lomba':'istirahat, makan karbohidrat, jangan mencoba hal baru'}[ph];
+const ph=phase(w),fk={'Basis':'bangun kebiasaan dan konsistensi, semua lari easy dengan HR di bawah batas (boleh selingi jalan)','Bangun marathon':'naikkan long run bertahap, sebagian besar lari tetap easy','Taper':'kurangi volume, jaga kaki segar, tidur cukup','Minggu lomba':'istirahat, makan karbohidrat, jangan mencoba hal baru'}[ph];
 const q=w<L.length-1?planA(w+1):null,h=[`Fokus minggu ini (${ph}): ${fk}.`];
 if(q)h.push(`Rencana minggu depan: easy ${q.e} km, tempo ${q.t} km, long run ${q.l} km.`);
-if(PK<28)h.push(`Waktu persiapan ${L.length} minggu lebih singkat dari ideal, jadi puncak long run dibatasi ${PK} km. Pertimbangkan target finish yang santai atau tanggal lomba yang lebih jauh.`);
+if(PK<26)h.push(`Waktu persiapan ${L.length} minggu lebih singkat dari ideal, jadi puncak long run dibatasi ${PK} km. Pertimbangkan target finish yang santai atau tanggal lomba yang lebih jauh.`);
 return h.concat(a,MD.msgs)}
 function setRace(v){if(!v)return;if(Object.keys(S.ov||{}).length&&!confirm('Mengganti tanggal lomba menghapus penyesuaian dari coach. Lanjutkan?'))return render();S.race=v;S.ov={};genL();save();render()}
 function summary(){const w=curWk(),l4=S.runs.filter(r=>wkOf(r.d)>=w-3).map(r=>`${r.d}: ${r.k} km, ${r.m} mnt, HR ${r.h||'-'}, ${r.t||'-'}, RPE ${r.rpe||'-'}`).join('\n')||'-';
 const pl=[0,1,2,3,4,5].filter(k=>w+k<L.length-1).map(k=>{const p=planA(w+k);return `Minggu ${w+k+1}: easy ${p.e}, tempo ${p.t}, long ${p.l}`}).join('\n');
 const t=S.tests[S.tests.length-1],lg=S.logs.filter(l=>wkOf(l.d)>=w-1).map(l=>`${l.d}: ${l.n} ${l.s}x${l.r}${l.k?' +'+l.k+'kg':''}${l.w?' (+'+l.w+' swing)':''} RPE ${l.rpe||'-'}`).join('\n')||'-',nt=S.notes.filter(n=>n.lvl>0).slice(-5).map(n=>`${n.d}: ${n.a}, ${LV[n.lvl]}, ${n.t}`).join('\n')||'-';
-return `Aku butuh saran coach. Hari ini ${iso(new Date())}, minggu ke-${w+1} dari ${L.length}, lomba marathon ${S.race}. Profil: 5K 37 menit, long run terjauh 13 km, 12 pull-up, 12 dip bar lurus, target muscle up, telapak kaki sakit kalau pemanasan kurang.\n\nRencana lari (km):\n${pl}\n\nLari 4 minggu terakhir:\n${l4}\n\nTes terakhir: ${t?`pull-up ${t.p}, dip ${t.d2}, C2B ${t.c}`:'-'}\nTahap muscle up selesai: ${ST.filter((_,i)=>S.st[i]).length}/7\nLatihan calisthenic 2 minggu terakhir:\n${lg}\n\nCatatan kondisi:\n${nt}\n\nTolong analisis singkat, beri saran lari dan calisthenic, lalu jika perlu beri penyesuaian dalam SATU blok kode JSON dengan format persis: {"saran":"ringkasan saran","minggu":{"nomorMinggu":{"e":km,"t":km,"l":km}}}. Maksimal 6 minggu ke depan, nomor minggu sesuai daftar di atas.`}
+return `Aku butuh saran coach. Hari ini ${iso(new Date())}, minggu ke-${w+1} dari ${L.length}, lomba marathon ${S.race}. Profil: laki-laki 25 tahun, tinggi 179 cm, berat 87 kg, pelari pemula (6-12 bulan, 10-20 km per minggu, HR easy run 150-165, batas HR easy ${S.cap}), 5K 37 menit, long run terjauh 13 km, 12 pull-up, 12 dip bar lurus, target muscle up, telapak kaki sakit kalau pemanasan kurang.\n\nRencana lari (km):\n${pl}\n\nLari 4 minggu terakhir:\n${l4}\n\nTes terakhir: ${t?`pull-up ${t.p}, dip ${t.d2}, C2B ${t.c}`:'-'}\nTahap muscle up selesai: ${ST.filter((_,i)=>S.st[i]).length}/7\nLatihan calisthenic 2 minggu terakhir:\n${lg}\n\nCatatan kondisi:\n${nt}\n\nTolong analisis singkat, beri saran lari dan calisthenic, lalu jika perlu beri penyesuaian dalam SATU blok kode JSON dengan format persis: {"saran":"ringkasan saran","minggu":{"nomorMinggu":{"e":km,"t":km,"l":km}}}. Maksimal 6 minggu ke depan, nomor minggu sesuai daftar di atas.`}
 function copySum(){const t=summary();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('Ringkasan disalin. Tempel ke chat dengan Claude.')).catch(()=>{const e=$('#sum');e.value=t;e.style.display='block';e.select()})}
 function applyCoach(){let o;try{o=JSON.parse($('#cc').value.trim().replace(/^```(json)?|```$/g,''))}catch(e){return alert('Kode tidak valid. Tempel persis blok JSON dari Claude.')}
 const m=o.minggu||{};let n=0;S.ov=S.ov||{};
@@ -123,24 +142,25 @@ function clearCoach(){S.ov={};S.coach=null;save();render()}
 genL();let tab='home';const E={runs:-1,tests:-1,logs:-1,notes:-1};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function go(t){tab=t;render()}
-function render(){F=calcF();MD=mods();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));$('#v').innerHTML=V[tab]();scrollTo(0,0)}
+function render(k){F=calcF();MD=mods();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));$('#v').innerHTML=V[tab]();if(!k)scrollTo(0,0)}
 function bars(){const T=i=>tot(planA(i)),m=Math.max(...L.map((_,i)=>T(i)));
 return `<svg viewBox="0 0 ${L.length*10} 90" width="100%">`+L.map((_,i)=>{const t=T(i)/m*84,a=Math.min(kmWk(i),m)/m*84;
 return `<rect x="${i*10+1}" y="${88-t}" width="8" height="${t}" fill="var(--b)"/><rect x="${i*10+1}" y="${88-a}" width="8" height="${a}" fill="var(--a)"/>`}).join('')+'</svg>'}
 const V={
 home(){const w=curWk(),p=planA(w),d=new Date().getDay();
-const td={1:['Calisthenic A','Skill muscle up dulu, lalu tarik dan kaki berat'],2:['Lari easy',p.e+' km santai, masih bisa ngobrol'],3:['Calisthenic B','Dorong, core, kaki ringan, plus fondasi handstand'],4:['Lari tempo/easy + core',p.t+' km (di fase marathon sebagian pace tempo), lalu 10 menit core'],5:['Calisthenic C (ringan)','Fullbody 30-40 menit, tanpa kaki berat supaya segar untuk long run'],6:['Long run',p.l+' km pelan'],0:['Istirahat total','Tidur, makan cukup, jalan santai']}[d];
+const td={1:['Calisthenic A','Skill muscle up dulu, lalu tarik dan kaki berat'],2:['Lari easy',p.e+' km santai, HR di bawah '+S.cap+' bpm, boleh jalan 1 menit tiap 10 menit'],3:['Calisthenic B','Dorong, core, kaki ringan, plus fondasi handstand'],4:phase(w)=='Basis'?['Lari easy + core',p.t+' km easy, HR di bawah '+S.cap+' bpm, lalu 10 menit core']:['Lari easy/tempo ringan + core',p.t+' km (boleh sisipkan 10-15 menit tempo ringan, RPE 6), lalu 10 menit core'],5:['Calisthenic C (ringan)','Fullbody 30-40 menit, tanpa kaki berat supaya segar untuk long run'],6:['Long run',p.l+' km pelan'],0:['Istirahat total','Tidur, makan cukup, jalan santai']}[d];
 const days=Math.ceil((new Date(S.race+'T00:00:00')-new Date())/day),done=ST.filter((_,i)=>S.st[i]).length,t=S.tests[S.tests.length-1];
-return `<div class="card"><small>Menuju marathon</small><div class="big">${days} hari</div><small>Minggu ${w+1} dari ${L.length}, fase ${phase(w)}</small></div>
-<div class="card"><small>Hari ini</small><h3>${td[0]}</h3><p>${td[1]}</p></div>
-<div class="card"><small>Minggu ini</small><p>Lari <b>${kmWk(w).toFixed(1)}</b> dari ${p.e+p.t+p.l} km</p><p>HR rata-rata lari minggu ini: <b>${hrWk(w)}</b></p><p>Sesi calisthenic minggu ini: <b>${new Set(S.logs.filter(l=>wkOf(l.d)==w).map(l=>l.d)).size}</b> hari (target 3)</p><p>Muscle up: <b>${done}/7</b> tahap selesai${t?`. Tes terakhir: pull-up ${t.p}, dip ${t.d2}`:''}</p></div>
+return `<div class="card hero"><small>MENUJU MARATHON</small><div class="big">${days}<span>hari</span></div><div class="bar"><i style="width:${Math.round((w+1)/L.length*100)}%"></i></div><small>Minggu ${w+1} dari ${L.length} · ${phase(w)}</small></div>
+<div class="card today"><small>HARI INI</small><h2>${td[0]}</h2><p>${td[1]}</p><button class="go" onclick="go('cat')">Catat sekarang</button></div>
+<div class="rings"><div class="card">${ring(kmWk(w)/tot(p),Math.round(kmWk(w)*10)/10,'km lari','target '+tot(p))}</div><div class="card">${(()=>{const n=new Set(S.logs.filter(l=>wkOf(l.d)==w).map(l=>l.d)).size;return ring(n/3,n,'sesi calis','target 3')})()}</div><div class="card">${ring(done/7,done+'/7','muscle up','tahap')}</div></div>
+<div class="card"><small>HR RATA-RATA LARI MINGGU INI</small><div class="num">${hrWk(w)}</div>${t?`<small>Tes terakhir: pull-up ${t.p}, dip ${t.d2}</small>`:''}</div>
 <div class="card"><h3>Penyesuaian rencana</h3>${(()=>{const a=adv();return a.length?a.map(x=>`<p>${x}</p>`).join(''):'<p class="m">Belum ada penyesuaian. Rencana berjalan sesuai jadwal awal.</p>'})()}</div>
 <div class="card"><h3>Rekor dan tren</h3>${prHtml()}</div>
 <div class="card"><h3>Konsultasi Coach (AI)</h3><p class="m">Salin ringkasan datamu, tempel ke chat dengan Claude, lalu tempel kode JSON dari balasannya di sini untuk memperbarui rencana.</p>${S.coach?`<p><b>Saran terakhir (${S.coach.d.slice(5)}):</b> ${esc(S.coach.t)}</p>`:''}<div class="row"><button class="go" onclick="copySum()">Salin ringkasan</button></div><textarea id="sum" readonly style="display:none;height:90px"></textarea><textarea id="cc" placeholder="Tempel kode JSON dari coach" style="height:70px"></textarea><div class="row"><button class="go" onclick="applyCoach()">Terapkan</button><button class="sm" onclick="clearCoach()">Hapus penyesuaian</button></div></div>
 <div class="card"><small>Jarak mingguan (abu = target, biru = realisasi)</small>${bars()}</div>`},
-mu(){return `<div class="card"><h3>Jalur Muscle Up</h3><p>Centang tahap saat syaratnya sudah tercapai. Panaskan pergelangan, siku, dan bahu 5 menit sebelum latihan. Kalau siku atau bahu nyeri tajam, berhenti dan istirahat.</p><p>Kamu tidak perlu mencoba semua tahap. Pilih satu tahap yang sedang dikejar, lalu kerjakan 2-3 set kecil dan berhenti sebelum teknik rusak. Tahap lain cukup dibaca dulu.</p><p class="m">Titik awalmu: 12 pull-up dan 12 dip, jadi kemungkinan besar kamu mulai di tahap 2 sampai 4.</p></div>`+
-ST.map((s,i)=>`<div class="card"><label><input type="checkbox" ${S.st[i]?'checked':''} onchange="S.st[${i}]=this.checked;save()"> <b>${i+1}. ${s[0]}</b></label><p>Syarat: ${s[1]}</p><small>${s[2]}</small></div>`).join('')},
-lat(){return (MD.cal<1?`<div class="card"><h3>Penyesuaian minggu ini</h3><p>Volume calisthenic ${Math.round(MD.cal*100)}% dari rencana: kurangi set tiap gerakan sesuai persentase itu.</p>${MD.msgs.map(x=>`<p>${x}</p>`).join('')}</div>`:'')+`<div class="card"><h3>Pola mingguan</h3><p>Senin: Calisthenic A. Selasa: lari easy. Rabu: Calisthenic B. Kamis: lari tempo/easy + core. Jumat: Calisthenic C (ringan). Sabtu: long run. Minggu: istirahat total.</p><p class="m">Satu skill utama: muscle up. Latihan lain menjaga massa otot dan membangun fondasi (handstand, core, pergelangan).</p></div>
+mu(){const cur=ST.findIndex((_,k)=>!S.st[k]);return `<div class="card"><h3>Jalur Muscle Up</h3><p>Centang tahap saat syaratnya sudah tercapai. Panaskan pergelangan, siku, dan bahu 5 menit sebelum latihan. Kalau siku atau bahu nyeri tajam, berhenti dan istirahat.</p><p>Kamu tidak perlu mencoba semua tahap. Pilih satu tahap yang sedang dikejar, lalu kerjakan 2-3 set kecil dan berhenti sebelum teknik rusak. Tahap lain cukup dibaca dulu.</p><p class="m">Titik awalmu: 12 pull-up dan 12 dip, jadi kemungkinan besar kamu mulai di tahap 2 sampai 4.</p></div>`+
+ST.map((s,i)=>`<div class="card step ${S.st[i]?'done':i==cur?'now':''}"><label><input type="checkbox" ${S.st[i]?'checked':''} onchange="S.st[${i}]=this.checked;save();render(1)"> <b>${i+1}. ${s[0]}</b></label>${i==cur?'<span class="tag">SEDANG DIKEJAR</span>':''}<p>Syarat: ${s[1]}</p><small>${s[2]}</small></div>`).join('')},
+lat(){return (MD.cal<1?`<div class="card"><h3>Penyesuaian minggu ini</h3><p>Volume calisthenic ${Math.round(MD.cal*100)}% dari rencana: kurangi set tiap gerakan sesuai persentase itu.</p>${MD.msgs.map(x=>`<p>${x}</p>`).join('')}</div>`:'')+`<div class="card"><h3>Pola mingguan</h3><p>Senin: Calisthenic A. Selasa: lari easy. Rabu: Calisthenic B. Kamis: lari easy (tempo ringan di fase bangun) + core. Jumat: Calisthenic C (ringan). Sabtu: long run. Minggu: istirahat total.</p><p class="m">Satu skill utama: muscle up. Latihan lain menjaga massa otot dan membangun fondasi (handstand, core, pergelangan).</p></div>
 <div class="card"><h3>Dua minggu pertama: mode pelan</h3><p>Kurangi 1 set dari setiap gerakan di semua sesi, dan jangan sampai gagal (sisakan 2 rep). Tujuannya membiasakan tubuh dulu, bukan menghabiskan tenaga. Kalau terasa ringan, baru naik bertahap.</p></div>
 <div class="card"><h3>Fondasi (10 menit, di awal sesi Senin dan Rabu)</h3><p>Lingkar pergelangan, handstand dinding atau hold 3 x 20-30 detik, hollow body hold 3 x 20 detik.</p></div>
 <div class="card"><h3>Senin: Calisthenic A (tarik + kaki berat)</h3><p>1. Skill muscle up (satu gerakan dari tahap yang kamu kejar): 3 x 2-3, berhenti sebelum teknik rusak<br>2. Pull-up ketat: 3 x 5-6, sisakan 1-2 rep<br>3. Australian row: 2 x 10<br>4. Split squat: 2 x 8 per kaki<br>5. Hanging leg raise: 2 x 8</p><p class="m">Sekitar 40-45 menit. Naikkan set atau rep hanya kalau minggu sebelumnya terasa ringan.</p></div>
@@ -149,9 +169,10 @@ lat(){return (MD.cal<1?`<div class="card"><h3>Penyesuaian minggu ini</h3><p>Volu
 <div class="card"><h3>Jumat: Calisthenic C (ringan, 30-40 menit)</h3><p>1. Jumping muscle up atau high pull: 4 x 3<br>2. Pull-up dan dip bergantian: 3 x 6 masing-masing, jauh dari gagal<br>3. Push-up standar: 3 x 12<br>4. Bodyweight squat atau lunge: 2 x 12<br>5. Mobilitas bahu dan pinggul 5 menit</p></div>
 <div class="card"><h3>Supaya otot seimbang dan lari tetap kuat</h3><p>Dorong dan tarik dijaga sama banyak per minggu. Gerakan satu sisi mulai dari sisi yang lebih lemah, dan sisi kuat tidak melebihi rep sisi lemah. Naikkan intensitas dengan menambah 1 rep atau 1 set tiap minggu, lalu beban tambahan.</p><p>Saat long run di atas 25 km (lihat tabel Marathon), lewati sesi C dan kurangi 1 set di sesi A dan B. Di minggu ringan (jarak lari turun), volume calisthenic juga turun separuh.</p><p class="m">Makan cukup protein dan kalori, karena kamu membangun otot sambil lari jauh.</p></div>`},
 mar(){const c=curWk();
-return `<div class="card"><h3>Jalur Marathon</h3><p>Tanggal lomba: <input type="date" value="${S.race}" onchange="setRace(this.value)" style="width:auto"></p><p class="m">Target pertama: finish dengan aman. Perkiraan awal 5,5-6,5 jam, disesuaikan seiring progresmu.</p></div>
-<div class="card ws"><table><tr><th>Mgg</th><th>Mulai</th><th>Easy</th><th>Tempo</th><th>Long</th><th>Real</th></tr>`+
+return `<div class="card"><h3>Jalur Marathon</h3><p>Tanggal lomba: <input type="date" value="${S.race}" onchange="setRace(this.value)" style="width:auto"></p><p class="m">Target pertama: finish dengan aman. Sebagai pemula, perkiraan awal 6-7 jam dengan selingan jalan di long run (cek batas waktu lomba yang kamu pilih), disesuaikan seiring progresmu.</p></div>
+<div class="card ws"><table><tr><th>Mgg</th><th>Mulai</th><th>Easy</th><th>Easy 2</th><th>Long</th><th>Real</th></tr>`+
 L.map((_,i)=>{const p=planA(i),o=plan(i);return `<tr class="${i==c?'cur':''}"><td>${i+1}</td><td>${fmt(new Date(+START+i*7*day))}</td><td>${p.e}</td><td>${p.t}</td><td><b>${p.l}</b>${p.l!=o.l?` <small>(${o.l})</small>`:''}</td><td>${kmWk(i).toFixed(0)}</td></tr>`}).join('')+`</table><small>Semua dalam km. Angka disesuaikan otomatis dari realisasi dan catatan kondisimu (angka asli dalam kurung). Minggu ${L.length} adalah lomba (42 km). Puncak long run ${PK} km. Ganti tanggal lomba, dan seluruh rencana dihitung ulang.</small></div>
+<div class="card"><h3>Lari easy ala pemula (batas HR)</h3><p>Batas HR easy: <input type="number" value="${S.cap}" onchange="S.cap=+this.value||150;save()" style="width:90px"> bpm</p><p>Semua easy run dan long run di bawah batas ini, walau pace-nya terasa lambat. Kalau HR melewati batas, jalan 1-2 menit sampai turun, lalu lanjut. Dalam 4-8 minggu, pace di HR yang sama biasanya membaik. Selingi jalan 1 menit tiap 10 menit lari di long run juga wajar untuk pemula, dan banyak pelari marathon pertama melakukannya.</p><p class="m">Rumus kasar: 180 dikurangi usia, dikurangi 5 kalau ada keluhan berulang (telapak kaki), jadi sekitar 150 bpm. Angkanya perkiraan, boleh kamu sesuaikan.</p></div>
 <div class="card"><h3>Pemanasan telapak kaki (sebelum setiap lari, 5 menit)</h3><p>1. Gulung telapak kaki di atas bola tenis atau botol: 1 menit per kaki<br>2. Peregangan betis di dinding: 2 x 30 detik per kaki<br>3. Peregangan fascia: tarik jari kaki ke atas, 2 x 20 detik per kaki<br>4. Calf raise pelan: 2 x 12<br>5. Jalan cepat atau jogging sangat pelan 5 menit sebelum mulai pace easy</p><p class="m">Nyeri di telapak kaki, terutama saat langkah pertama pagi hari atau di awal lari, sering jadi tanda awal plantar fasciitis. Kalau nyeri tetap ada lebih dari 1-2 minggu, makin parah, atau sampai mengubah cara jalanmu, periksakan ke fisioterapis atau dokter olahraga. Cek juga sepatumu: kalau sudah lebih dari sekitar 600-800 km, pertimbangkan ganti.</p></div><div class="card"><h3>Panduan singkat</h3><p>Easy run: pace yang membuatmu masih bisa ngobrol. Long run: lebih pelan dari easy, latih juga minum dan makan tiap 40-45 menit (gel atau pisang) di atas 90 menit. Tidur 7-8 jam. Nyeri lutut atau tulang kering yang menetap lebih dari 3 hari: kurangi jarak dan temui fisioterapis. Kenaikan jarak jangan lebih dari sekitar 10% per minggu, kecuali sudah dijadwalkan di tabel.</p></div>`},
 cat(){const er=S.runs[E.runs]||{},et=S.tests[E.tests]||{},en=S.notes[E.notes]||{},el=S.logs[E.logs]||{},t0=iso(new Date()),v=x=>x??'';
 const bt=(k,i)=>`<button class="sm" onclick="ed('${k}',${i})">ubah</button><button class="sm" onclick="del('${k}',${i})">hapus</button>`;
